@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1>About HomeWorth AI</h1>
+            <p>Revolutionizing property valuation with artificial intelligence</p>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center">
+                    <div class="icon-container bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-lightbulb fs-1 text-primary"></i>
+                    </div>
+                    <h5 class="card-title">Project Overview</h5>
+                    <p class="card-text">HomeWorth AI is an AI-powered house price prediction system that leverages machine learning algorithms to provide accurate property valuations.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center">
+                    <div class="icon-container bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-exclamation-circle fs-1 text-primary"></i>
+                    </div>
+                    <h5 class="card-title">Problem Statement</h5>
+                    <p class="card-text">Accurate property valuation is crucial for buyers, sellers, and real estate professionals. Traditional methods are time-consuming and subjective.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center">
+                    <div class="icon-container bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-check-circle fs-1 text-primary"></i>
+                    </div>
+                    <h5 class="card-title">Our Solution</h5>
+                    <p class="card-text">We use advanced Random Forest Regression models trained on extensive housing datasets to provide fast, objective, and accurate price predictions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary bg-opacity-10 border-0">
+                    <h5 class="mb-0 text-primary"><i class="bi bi-tools me-2"></i> Technologies Used</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-muted mb-3"><i class="bi bi-server me-2"></i> Backend</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-chevron-right text-primary me-2"></i> Python</li>
+                                <li class="mb-2"><i class="bi bi-chevron-right text-primary me-2"></i> Flask</li>
+                                <li class="mb-2"><i class="bi bi-chevron-right text-primary me-2"></i> Flask-Login</li>
+                                <li class="mb-2"><i class="bi bi-chevron-right text-primary me-2"></i> SQLAlchemy</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted mb-3"><i class="bi bi-braces me-2"></i> ML & Data</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-chevron-right text-primary me-2"></i> Scikit-learn</li>
+                                <li class="mb-2"><i class="bi bi-chevron-right text-primary me-2"></i> Pandas</li>
+                                <li class="mb-2"><i class="bi bi-chevron-right text-primary me-2"></i> NumPy</li>
+                                <li class="mb-2"><i class="bi bi-chevron-right text-primary me-2"></i> Joblib</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary bg-opacity-10 border-0">
+                    <h5 class="mb-0 text-primary"><i class="bi bi-cpu me-2"></i> AI/ML Explanation</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="bi bi-graph-up me-2"></i> Regression Analysis</h6>
+                            <p>House price prediction is a regression task where we predict a continuous value (price) from input features like area, bedrooms, location, etc.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="bi bi-diagram-3 me-2"></i> Random Forest Algorithm</h6>
+                            <p>An ensemble of decision trees that reduces overfitting and improves accuracy by averaging predictions from multiple trees.</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h6><i class="bi bi-gear me-2"></i> Data Preprocessing</h6>
+                        <p>Missing values are filled with medians, categorical variables are encoded, and the same preprocessing is applied during prediction for consistency.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

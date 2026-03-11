@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient text-white" style="background: var(--gradient-primary);">
+                    <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i> Prediction History</h5>
+                </div>
+                <div class="card-body">
+                    {% if predictions %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Property Features</th>
+                                        <th>Predicted Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for pred in predictions %}
+                                    <tr>
+                                        <td>{{ pred.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#details-{{ pred.id }}" aria-expanded="false">
+                                                View Details
+                                            </button>
+                                            <div class="collapse" id="details-{{ pred.id }}">
+                                                <div class="card card-body mt-2 p-3">
+                                                    {% set data = pred.input_data|fromjson %}
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <p class="mb-1"><strong>Lot Area:</strong> {{ data.LotArea|default('N/A') }} sqft</p>
+                                                            <p class="mb-1"><strong>Living Area:</strong> {{ data.GrLivArea|default('N/A') }} sqft</p>
+                                                            <p class="mb-1"><strong>Bedrooms:</strong> {{ data.BedroomAbvGr|default('N/A') }}</p>
+                                                            <p class="mb-1"><strong>Bathrooms:</strong> {{ data.FullBath|default('N/A') }} full, {{ data.HalfBath|default('N/A') }} half</p>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <p class="mb-1"><strong>Quality:</strong> {{ data.OverallQual|default('N/A') }}/10</p>
+                                                            <p class="mb-1"><strong>Year Built:</strong> {{ data.YearBuilt|default('N/A') }}</p>
+                                                            <p class="mb-1"><strong>Location:</strong> {{ data.Neighborhood|default('N/A') }}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="fw-bold text-success">₹{{ "{:,.0f}".format(pred.predicted_price) }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        {% if pagination.pages > 1 %}
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination justify-content-center">
+                                {% if pagination.has_prev %}
+                                <li class="page-item">
+                                    <a class="page-link" href="{{ url_for('prediction_history', page=pagination.prev_num) }}">Previous</a>
+                                </li>
+                                {% endif %}
+                                
+                                {% for page_num in pagination.iter_pages() %}
+                                    {% if page_num %}
+                                        {% if page_num != pagination.page %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="{{ url_for('prediction_history', page=page_num) }}">{{ page_num }}</a>
+                                        </li>
+                                        {% else %}
+                                        <li class="page-item active">
+                                            <span class="page-link">{{ page_num }}</span>
+                                        </li>
+                                        {% endif %}
+                                    {% else %}
+                                    <li class="page-item disabled">
+                                        <span class="page-link">…</span>
+                                    </li>
+                                    {% endif %}
+                                {% endfor %}
+                                
+                                {% if pagination.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="{{ url_for('prediction_history', page=pagination.next_num) }}">Next</a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                        {% endif %}
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-search fs-1 text-muted mb-3"></i>
+                            <h5 class="text-muted">No prediction history yet</h5>
+                            <p class="text-muted">Make your first prediction to see it appear here.</p>
+                            <a href="{{ url_for('home') }}" class="btn btn-primary">Make a Prediction</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

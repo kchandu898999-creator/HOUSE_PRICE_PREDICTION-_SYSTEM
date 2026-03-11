@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient text-white" style="background: var(--gradient-primary);">
+                    <h5 class="mb-0 text-center"><i class="bi bi-box-arrow-in-right me-2"></i> Login to Your Account</h5>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST" action="{{ url_for('login') }}">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-4">
+                            <div class="form-floating">
+                                {{ form.email(class="form-control form-control-lg", id="floatingEmail", placeholder="name@example.com") }}
+                                {{ form.email.label(class="form-label") }}
+                            </div>
+                            {% if form.email.errors %}
+                                <div class="text-danger small mt-1">{{ form.email.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="form-floating">
+                                {{ form.password(class="form-control form-control-lg", id="floatingPassword", placeholder="Password") }}
+                                {{ form.password.label(class="form-label") }}
+                            </div>
+                            {% if form.password.errors %}
+                                <div class="text-danger small mt-1">{{ form.password.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-4 form-check">
+                            {{ form.remember(class="form-check-input", id="rememberCheck") }}
+                            {{ form.remember.label(class="form-check-label", for="rememberCheck") }}
+                        </div>
+                        
+                        {{ form.submit(class="btn btn-primary btn-lg w-100 py-3 fs-5 mb-3") }}
+                    </form>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="text-center">
+                        <p class="mb-2">Don't have an account?</p>
+                        <a href="{{ url_for('signup') }}" class="btn btn-outline-primary">Sign Up Now</a>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="{{ url_for('forgot_password') }}" class="text-decoration-none">Forgot Password?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient text-white" style="background: var(--gradient-primary);">
+                    <h5 class="mb-0"><i class="bi bi-chat-text me-2"></i> Your Feedback</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('feedback') }}">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-4">
+                            <div class="form-floating">
+                                {{ form.feedback(class="form-control form-control-lg", id="floatingFeedback", placeholder="Please share your feedback", rows="6") }}
+                                {{ form.feedback.label(class="form-label") }}
+                            </div>
+                            {% if form.feedback.errors %}
+                                <div class="text-danger small mt-1">{{ form.feedback.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            {{ form.submit(class="btn btn-primary btn-lg py-3 fs-5") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

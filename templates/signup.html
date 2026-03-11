@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient text-white" style="background: var(--gradient-primary);">
+                    <h5 class="mb-0 text-center"><i class="bi bi-person-plus me-2"></i> Create Your Account</h5>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST" action="{{ url_for('signup') }}">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="form-floating">
+                                    {{ form.username(class="form-control form-control-lg", id="floatingUsername", placeholder="Username") }}
+                                    {{ form.username.label(class="form-label") }}
+                                </div>
+                                {% if form.username.errors %}
+                                    <div class="text-danger small mt-1">{{ form.username.errors[0] }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="form-floating">
+                                    {{ form.email(class="form-control form-control-lg", id="floatingEmail", placeholder="name@example.com") }}
+                                    {{ form.email.label(class="form-label") }}
+                                </div>
+                                {% if form.email.errors %}
+                                    <div class="text-danger small mt-1">{{ form.email.errors[0] }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="form-floating">
+                                    {{ form.password(class="form-control form-control-lg", id="floatingPassword", placeholder="Password") }}
+                                    {{ form.password.label(class="form-label") }}
+                                </div>
+                                {% if form.password.errors %}
+                                    <div class="text-danger small mt-1">{{ form.password.errors[0] }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="form-floating">
+                                    {{ form.confirm_password(class="form-control form-control-lg", id="floatingConfirmPassword", placeholder="Confirm Password") }}
+                                    {{ form.confirm_password.label(class="form-label") }}
+                                </div>
+                                {% if form.confirm_password.errors %}
+                                    <div class="text-danger small mt-1">{{ form.confirm_password.errors[0] }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        {{ form.submit(class="btn btn-primary btn-lg w-100 py-3 fs-5 mb-3") }}
+                    </form>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="text-center">
+                        <p class="mb-2">Already have an account?</p>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-primary">Login Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
